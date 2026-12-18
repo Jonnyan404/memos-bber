@@ -1,3 +1,8 @@
 *.DS_Store
 tools/verify/last-run.json
 node_modules/
+# Local preview / probe pages generated while checking the popup layout.
+.probe-*.html
+.shot-*.html
+.mock-*.html
+.pv-*.html
