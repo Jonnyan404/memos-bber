@@ -1524,3 +1524,26 @@ html[data-theme='dark'] .more-menu{
         padding: .55rem .5rem;
     }
 }
+
+/* The popup is sized by its content, so a results list whose height follows
+   the memo makes the whole window jump every time "random" is pressed. The
+   list keeps one fixed height outside fullscreen and scrolls inside it. */
+.body:not(.fullscreen) #randomlist{
+    height: 260px;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Long attachment names and links must wrap instead of widening the popup. */
+.random-item{
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.random-item > a{
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}

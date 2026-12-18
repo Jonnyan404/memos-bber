@@ -345,6 +345,21 @@ for (const bundle of BUNDLES) {
       oper.includes("msg('instanceFormEdit'") &&
       html.includes('id="instanceFormHint"')
   )
+  // The popup is sized by its content: a results list that follows the memo
+  // height made the whole window jump on every "random".
+  check(
+    bundle,
+    'results list has a fixed height outside fullscreen',
+    /\.body:not\(\.fullscreen\) #randomlist\{[\s\S]*?height: 260px/.test(css) &&
+      css.includes('overflow-y: auto') &&
+      css.includes('.random-item > a')
+  )
+  const randomBlock = (oper.match(/\$\('#random'\)\.click\(function \(\) \{[\s\S]*?\n\}\)\n/) || [''])[0]
+  check(
+    bundle,
+    'random replaces results in place',
+    randomBlock.length > 0 && !randomBlock.split('listRandomMemos')[0].includes('hideRandomList')
+  )
 
   // every locale must carry the new error strings (English fallback is fine,
   // but a missing key would silently show the raw key name)

@@ -2269,13 +2269,14 @@ $(document).on("click",".item-lock",function () {
 $('#search').click(function () {
   get_info(function (info) {
     if (!info.status) {
+      hideRandomList()
       $.message({ message: msg('placeApiUrl') })
       return
     }
-    hideRandomList()
 
     const pattern = $("textarea[name=text]").val()
     if (!pattern) {
+      hideRandomList()
       $.message({ message: msg('searchNow') })
       return
     }
@@ -2288,6 +2289,7 @@ $('#search').click(function () {
       function (results) {
         const list = Array.isArray(results) ? results : []
         if (list.length === 0) {
+          hideRandomList()
           $.message({ message: msg('searchNone') })
           return
         }
@@ -2298,6 +2300,7 @@ $('#search').click(function () {
         hydrateV1PreviewImages(info)
       },
       function () {
+        hideRandomList()
         $.message({ message: msg('searchNone') })
       }
     )
@@ -2308,7 +2311,6 @@ $('#random').click(function () {
   get_info(function (info) {
     //console.log('[memos-bber] random click info:', info)
     if (info.status) {
-      hideRandomList()
       const adapter = getApiAdapter(info)
       if (!adapter) {
         //console.warn('[memos-bber] no adapter for random')
@@ -2318,19 +2320,24 @@ $('#random').click(function () {
       adapter.listRandomMemos(
         function (memos) {
           if (!memos || memos.length === 0) {
+            hideRandomList()
             $.message({ message: msg('randomEmpty') })
             return
           }
           let randomNum = Math.floor(Math.random() * (memos.length));
           var randomData = memos[randomNum]
+          // Replace in place: clearing first made the popup collapse for a
+          // frame before the next memo was rendered.
           renderRandomMemo(randomData)
         },
         function (err) {
           //console.error('[memos-bber] random failed:', err)
+          hideRandomList()
           $.message({ message: msg('placeApiUrl') })
         }
       )
     } else {
+      hideRandomList()
       $.message({
         message: msg('placeApiUrl')
       })
